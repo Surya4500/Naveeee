@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24101f">
+  <title>For Naveena, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="script.js?v=5" defer></script>
+</head>
+<body>
+  <audio id="birthday-music" src="assets/birthday-music.mp3" preload="none" loop></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false" title="Play birthday music">
+    <span class="music-icon" id="music-icon" aria-hidden="true">♪</span>
+    <span id="music-label">Play music</span>
+  </button>
+
+  <main class="app" aria-live="polite">
+    <section class="scene active" id="scene-cake" aria-labelledby="cake-title">
+      <p class="eyebrow">A little celebration, just for you</p>
+      <h1 id="cake-title">First things first <span aria-hidden="true">🎂</span></h1>
+      <button class="cake-button" type="button" data-next="balloons" aria-label="Continue to the birthday balloons">
+        <span class="cake" aria-hidden="true">
+          <span class="candle"><span class="flame"></span></span>
+          <span class="cake-layer"></span>
+          <span class="cake-caption">Happy 21st, Naveena!</span>
+        </span>
+      </button>
+      <p class="tap-hint">Tap anywhere to continue</p>
+    </section>
+
+    <section class="scene" id="scene-balloons" aria-labelledby="balloon-title">
+      <h2 id="balloon-title">Pop the balloons <span aria-hidden="true">🎈</span></h2>
+      <p class="subhead balloon-instructions">Five balloons. Five little reasons you are loved. Pop them all.</p>
+      <div class="balloon-field" aria-label="Five birthday balloons">
+        <button class="balloon" type="button" aria-label="Pop rose balloon" aria-pressed="false" data-balloon="0"></button>
+        <button class="balloon" type="button" aria-label="Pop yellow balloon" aria-pressed="false" data-balloon="1"></button>
+        <button class="balloon" type="button" aria-label="Pop violet balloon" aria-pressed="false" data-balloon="2"></button>
+        <button class="balloon" type="button" aria-label="Pop green balloon" aria-pressed="false" data-balloon="3"></button>
+        <button class="balloon" type="button" aria-label="Pop orange balloon" aria-pressed="false" data-balloon="4"></button>
+      </div>
+      <ol class="wishes" id="wishes" aria-live="polite"></ol>
+      <p class="progress" id="progress">0 of 5 balloons popped</p>
+      <button class="primary-button" id="photo-next" type="button" hidden>Keep going <span aria-hidden="true">💛</span></button>
+    </section>
+
+    <section class="scene" id="scene-photo" aria-labelledby="photo-title">
+      <h2 id="photo-title">B'day girl in adventure look &amp; with beautiful memory</h2>
+      <div class="photo-carousel" role="region" aria-label="Swipe through Naveena’s photos" tabindex="0">
+        <div class="photo-track">
+          <figure class="photo-frame photo-slide">
+            <img src="assets/portrait-bike.jpeg" alt="Naveena enjoying a ride on her motorcycle">
+          </figure>
+          <figure class="photo-frame photo-slide">
+            <img src="navee3.jpeg.jpg" alt="Naveena smiling with two friends">
+          </figure>
+        </div>
+      </div>
+      <button class="photo-next" type="button" data-next="envelope" aria-label="Continue to the letter">→</button>
+    </section>
+
+    <section class="scene" id="scene-envelope" aria-labelledby="envelope-title">
+      <p class="eyebrow">Just one last thing</p>
+      <h2 id="envelope-title">Naveena, I wrote you a letter.</h2>
+      <p class="subhead">There’s something I want you to know.</p>
+      <button class="envelope" id="open-envelope" type="button" aria-label="Open your letter">
+        <span class="seal" aria-hidden="true">N</span>
+      </button>
+      <p class="tap-hint">Tap to open your letter <span aria-hidden="true">👇</span></p>
+    </section>
+
+    <section class="scene" id="scene-letter" aria-labelledby="letter-title">
+      <article class="letter">
+        <h2 id="letter-title">Dear Naveena,</h2>
+        <div class="letter-rule" aria-hidden="true"></div>
+        <p class="letter-copy">I just wish to see you happy always. You deserve all the beautiful things this world has to offer, and I hope life brings you nothing but happiness, success, and peace. May you always be surrounded by good people who genuinely care for you and bring out the best in you. Never lose that beautiful smile of yours, because your happiness means a lot to me. I may have come late into your life as a friend, but I’m truly happy that we became friends. Keep smiling, stay happy and never lose the beautiful person you are. Wishing you endless happiness, love and unforgettable memories.</p>
+        <p class="letter-signoff">Happiest Birthday, Bestie!<br>❤️🫶🏻</p>
+        <button class="cake-seal" type="button" data-next="kittens" aria-label="Continue to your birthday surprise">🎂</button>
+      </article>
+      <button class="primary-button" type="button" data-next="kittens">Continue <span aria-hidden="true">💛</span></button>
+    </section>
+
+    <section class="scene" id="scene-kittens" aria-labelledby="kittens-title">
+      <p class="eyebrow">A special delivery is here</p>
+      <h2 id="kittens-title">A birthday parade for you <span aria-hidden="true">🐾</span></h2>
+      <p class="subhead">The tiniest guests brought the biggest cake.</p>
+      <img class="kittens-photo" src="kittens-birthday.jpeg" alt="A group of kittens gathered around a tiny birthday cake">
+      <button class="primary-button" type="button" data-next="final">One more surprise <span aria-hidden="true">🎁</span></button>
+    </section>
+
+    <section class="scene" id="scene-final" aria-labelledby="final-title">
+      <h1 class="visually-hidden" id="final-title">Happy Birthday, Navee</h1>
+      <img class="final-cover" src="assets/15.png" alt="Happy birthday Navee">
+      <button class="final-replay" id="replay" type="button" aria-label="Celebrate again">Celebrate again</button>
+    </section>
+  </main>
+</body>
+</html>
